@@ -289,16 +289,16 @@ ifeq ($(BUILD_DIOS),true)
 # we buid DIOS
 include vendor/dios/discoveryos.mk
 PRODUCT_PROPERTY_OVERRIDES += \
-    cm.updater.uri=http://sfxota.binbash.rocks:8009/dios/nougat/api/v1/{device}/{type}/{incr}
+    cm.updater.uri=https://sfxota.binbash.rocks:8010/dios/nougat/api/v1/{device}/{type}/{incr}
 else
     ifeq ($(BUILD_LOS),true)
     # we build LOS
 PRODUCT_PROPERTY_OVERRIDES += \
-    cm.updater.uri=http://sfxota.binbash.rocks:8009/lineage/14.1/api/v1/{device}/{type}/{incr}
+    cm.updater.uri=https://sfxota.binbash.rocks:8010/lineage/14.1/api/v1/{device}/{type}/{incr}
     else
     # we build EOS
 PRODUCT_PROPERTY_OVERRIDES += \
-    cm.updater.uri=http://sfxota.binbash.rocks:8009/e-os/nougat/api/v1/{device}/{type}/{incr}
+    cm.updater.uri=https://sfxota.binbash.rocks:8010/e-os/nougat/api/v1/{device}/{type}/{incr}
     endif
 endif
 
