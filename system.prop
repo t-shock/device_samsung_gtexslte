@@ -197,4 +197,4 @@ ro.build.aapt.config.prefer=tvdpi
 ro.build.version.sdl=2203
 
 # OTA
-cm.updater.uri=http://sfxota.binbash.rocks:8009/e-os/nougat/api/v1/{device}/{type}/{incr}
+cm.updater.uri=https://sfxota.binbash.rocks:8010/e-os/nougat/api/v1/{device}/{type}/{incr}
