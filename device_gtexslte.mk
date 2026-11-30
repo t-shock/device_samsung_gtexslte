@@ -314,3 +314,9 @@ PRODUCT_PACKAGES += Snap
 # persist.sys.charge_limit; chargelimit.rc writes it to the kernel (sec_battery batt_charge_limit).
 PRODUCT_PACKAGES += ChargeLimit
 PRODUCT_COPY_FILES += device/samsung/gtexslte/ChargeLimit/chargelimit.rc:system/etc/init/chargelimit.rc
+
+# Sign with private release keys when present (vendor/t285-keys, never committed).
+# Without them the build falls back to the public AOSP test-keys.
+ifneq ($(wildcard vendor/t285-keys/releasekey.x509.pem),)
+PRODUCT_DEFAULT_DEV_CERTIFICATE := vendor/t285-keys/releasekey
+endif
