@@ -305,3 +305,8 @@ endif
 
 # Enable extendrom
 $(call inherit-product-if-exists, vendor/extendrom/config/common.mk)
+
+# Snap (Camera1 API) instead of AOSP Camera2: Camera2's CaptureModule needs camera2
+# characteristics, which on this HAL1 device require opening the camera, so with the
+# back camera open the front camera cannot be queried and the switch button disappears.
+PRODUCT_PACKAGES += Snap
