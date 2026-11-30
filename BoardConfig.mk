@@ -256,3 +256,10 @@ SERVICES_WITHOUT_SELINUX_DOMAIN := true
 
 PRODUCT_IDENT := $(TARGET_PRODUCT:_gtexslte=)
 TARGET_RECOVERY_FSTAB := device/samsung/gtexslte/recovery.fstab
+
+# T285_SPEED_TWEAKS: AOT-compile framework + system apps at build time
+# (Nougat only does this by default for 'user' builds). Faster first boot,
+# SystemUI/Settings/Launcher never start in interpreter/JIT mode.
+ifeq ($(HOST_OS),linux)
+  WITH_DEXPREOPT := true
+endif
