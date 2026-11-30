@@ -4,11 +4,18 @@
 /recovery	emmc		/dev/block/platform/sdio_emmc/by-name/RECOVERY flags=display="Recovery";backup=1
 /system		ext4		/dev/block/platform/sdio_emmc/by-name/SYSTEM
 /efs		emmc		/dev/block/platform/sdio_emmc/by-name/efs flags=display="EFS";backup=1
-/wmodem		emmc		/dev/block/platform/sdio_emmc/by-name/MODEM flags=display="Modem";backup=1
+# Spreadtrum modem + NV (IMEI / calibration): raw backups, restore only to this same tablet
+/modem		emmc		/dev/block/platform/sdio_emmc/by-name/l_modem flags=display="Modem";backup=1
+/fixnv1		emmc		/dev/block/platform/sdio_emmc/by-name/l_fixnv1 flags=display="NV fixnv1 (IMEI)";backup=1
+/fixnv2		emmc		/dev/block/platform/sdio_emmc/by-name/l_fixnv2 flags=display="NV fixnv2";backup=1
+/runtimenv1	emmc		/dev/block/platform/sdio_emmc/by-name/l_runtimenv1 flags=display="NV runtimenv1";backup=1
+/runtimenv2	emmc		/dev/block/platform/sdio_emmc/by-name/l_runtimenv2 flags=display="NV runtimenv2";backup=1
+/prodnv		emmc		/dev/block/platform/sdio_emmc/by-name/prodnv flags=display="NV prodnv";backup=1
 /preload	ext4		/dev/block/platform/sdio_emmc/by-name/HIDDEN
-/system_image   emmc		/dev/block/platform/sdio_emmc/by-name/SYSTEM
-/cache_image    emmc		/dev/block/platform/sdio_emmc/by-name/CACHE
-/hidden_image   emmc		/dev/block/platform/sdio_emmc/by-name/HIDDEN
+/system_image   emmc      	/dev/block/platform/sdio_emmc/by-name/SYSTEM
+/cache_image    emmc      	/dev/block/platform/sdio_emmc/by-name/CACHE
+/hidden_image   emmc     	/dev/block/platform/sdio_emmc/by-name/HIDDEN
+/misc		emmc		/dev/block/platform/sdio_emmc/by-name/FOTA_SIG
 
-/external_sd	vfat		/dev/block/mmcblk1p1	/dev/block/mmcblk1	flags=display="Micro SDcard";storage;wipeingui;removable
-/usb-otg        vfat		/dev/block/sdd1		/dev/block/sda		flags=display="USB-OTG";storage;wipeingui;removable
+/external_sd	vfat           	/dev/block/mmcblk1p1	/dev/block/mmcblk1	flags=display="Micro SDcard";storage;wipeingui;removable
+/usb-otg        vfat       	/dev/block/sdd1		/dev/block/sda		flags=display="USB-OTG";storage;wipeingui;removable

@@ -36,7 +36,7 @@ TARGET_POWERHAL_VARIANT := samsung
 
 
 BOARD_BOOTIMAGE_PARTITION_SIZE := 16777216
-BOARD_RECOVERYIMAGE_PARTITION_SIZE := 16777216
+BOARD_RECOVERYIMAGE_PARTITION_SIZE := 16506880
 BOARD_SYSTEMIMAGE_PARTITION_SIZE := 1932734976
 BOARD_USERDATAIMAGE_PARTITION_SIZE := 5495377408
 BOARD_CACHEIMAGE_PARTITION_SIZE := 209715200
@@ -251,11 +251,32 @@ TARGET_NEEDS_PLATFORM_TEXT_RELOCATIONS := true
 SERVICES_WITHOUT_SELINUX_DOMAIN := true
 
 ################################################
-# THE COMPLETE RECOVERY HANDLING HAS BEEN MOVED
-# TO THE BRANCH cm-14.1_recovery !
+# CUSTOM RECOVERY
+# LineageOS recovery uses recovery.fstab; TWRP (lunch twrp_gtexslte-eng with
+# RECOVERY_VARIANT=twrp, see twrp_gtexslte.mk) uses twrp.fstab.
 
 PRODUCT_IDENT := $(TARGET_PRODUCT:_gtexslte=)
+ifneq ($(filter lineage, $(PRODUCT_IDENT)),)
 TARGET_RECOVERY_FSTAB := device/samsung/gtexslte/recovery.fstab
+endif
+
+# TWRP flags (ported from smt285 cm-14.1_recovery; ignored by LineageOS builds)
+TW_THEME := portrait_hdpi
+TW_HAS_DOWNLOAD_MODE := true
+TW_NO_REBOOT_BOOTLOADER := true
+TW_EXCLUDE_SUPERSU := true
+TW_BRIGHTNESS_PATH := "/sys/class/backlight/panel/brightness"
+TW_MAX_BRIGHTNESS := 255
+TW_DEFAULT_BRIGHTNESS := 162
+TARGET_USE_CUSTOM_LUN_FILE_PATH := "/sys/devices/20200000.usb/gadget/lun0/file"
+TARGET_RECOVERY_PIXEL_FORMAT := "ABGR_8888"
+RECOVERY_GRAPHICS_FORCE_USE_LINELENGTH := true
+RECOVERY_GRAPHICS_FORCE_SINGLE_BUFFER := true
+RECOVERY_SDCARD_ON_DATA := true
+BOARD_HAS_NO_MISC_PARTITION := true
+BOARD_HAS_FLIPPED_SCREEN := true
+BOARD_HAS_NO_SELECT_BUTTON := true
+BOARD_CANT_BUILD_RECOVERY_FROM_BOOT_PATCH := true
 
 # T285_SPEED_TWEAKS: AOT-compile framework + system apps at build time
 # (Nougat only does this by default for 'user' builds). Faster first boot,
