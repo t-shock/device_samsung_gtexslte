@@ -292,9 +292,8 @@ PRODUCT_PROPERTY_OVERRIDES += \
     cm.updater.uri=https://sfxota.binbash.rocks:8010/dios/nougat/api/v1/{device}/{type}/{incr}
 else
     ifeq ($(BUILD_LOS),true)
-    # we build LOS
-PRODUCT_PROPERTY_OVERRIDES += \
-    cm.updater.uri=https://sfxota.binbash.rocks:8010/lineage/14.1/api/v1/{device}/{type}/{incr}
+    # we build LOS: no OTA server (the Updater app is removed by ChargeLimit's
+    # LOCAL_OVERRIDES_PACKAGES); new builds are published as GitHub releases
     else
     # we build EOS
 PRODUCT_PROPERTY_OVERRIDES += \

@@ -7,4 +7,6 @@ LOCAL_RESOURCE_DIR := $(LOCAL_PATH)/res
 LOCAL_CERTIFICATE := platform
 LOCAL_PRIVILEGED_MODULE := true
 LOCAL_PROGUARD_ENABLED := disabled
+# This build has no OTA server: drop the LineageOS Updater so nothing phones home.
+LOCAL_OVERRIDES_PACKAGES := Updater
 include $(BUILD_PACKAGE)
