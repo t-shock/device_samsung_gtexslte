@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Charge limit</string>
+    <string name="tile_label">Charge limit</string>
+    <string name="settings_summary">Stop charging at a chosen level</string>
+    <string name="switch_title">Limit charging</string>
+    <string name="explain">When on, charging stops at the level you choose and the tablet keeps running from the charger. Charging resumes when the battery drops 5% below it. Good for leaving the tablet plugged in all the time.</string>
+    <string name="limit_label">Stop charging at %1$d%%</string>
+    <string name="resume_label">Charging resumes at %1$d%%</string>
+    <string name="status_title">Status</string>
+    <string name="kernel_missing">This kernel does not support a charge limit.</string>
+    <string name="tile_on">Limit %1$d%%</string>
+</resources>

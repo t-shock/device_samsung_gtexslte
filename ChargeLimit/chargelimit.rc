@@ -1,0 +1,6 @@
+# T285 charge limit: Android side (ChargeLimit app sets the property) -> kernel sec_battery
+on property:persist.sys.charge_limit=*
+    write /sys/class/power_supply/battery/batt_charge_limit ${persist.sys.charge_limit}
+
+on property:sys.boot_completed=1
+    write /sys/class/power_supply/battery/batt_charge_limit ${persist.sys.charge_limit}

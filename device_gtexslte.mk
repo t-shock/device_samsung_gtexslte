@@ -310,3 +310,8 @@ $(call inherit-product-if-exists, vendor/extendrom/config/common.mk)
 # characteristics, which on this HAL1 device require opening the camera, so with the
 # back camera open the front camera cannot be queried and the switch button disappears.
 PRODUCT_PACKAGES += Snap
+
+# User charge limit: app (launcher, Settings > Device, Quick Settings tile) sets
+# persist.sys.charge_limit; chargelimit.rc writes it to the kernel (sec_battery batt_charge_limit).
+PRODUCT_PACKAGES += ChargeLimit
+PRODUCT_COPY_FILES += device/samsung/gtexslte/ChargeLimit/chargelimit.rc:system/etc/init/chargelimit.rc
