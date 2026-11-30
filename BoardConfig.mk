@@ -278,9 +278,8 @@ BOARD_HAS_FLIPPED_SCREEN := true
 BOARD_HAS_NO_SELECT_BUTTON := true
 BOARD_CANT_BUILD_RECOVERY_FROM_BOOT_PATCH := true
 
-# T285_SPEED_TWEAKS: AOT-compile framework + system apps at build time
-# (Nougat only does this by default for 'user' builds). Faster first boot,
-# SystemUI/Settings/Launcher never start in interpreter/JIT mode.
-ifeq ($(HOST_OS),linux)
-  WITH_DEXPREOPT := true
-endif
+# No build-time dexpreopt: the host-built multi-image boot image stores ArtMethod pointers of
+# reflection objects (e.g. X500Name.principalConstructor) relative to the wrong image file,
+# which crashes every X509 certificate parse (system_server dies on the first HTTPS request).
+# The device compiles its own (single) boot image on first boot instead.
+WITH_DEXPREOPT := false
